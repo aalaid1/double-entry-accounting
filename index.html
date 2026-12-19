@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio books</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <small>Journal  /  One period in USD</small>
+  <h1>Studio books</h1>
+</header>
+<main>
+<div id="metrics" class="stats"></div>
+<form id="entry">
+<label>Date<input type="date" name="day" required></label>
+<label>Memo<input name="memo" required maxlength="70"></label>
+<label>Debit<select name="dr" id="dr"></select></label>
+<label>Credit<select name="cr" id="cr"></select></label>
+<label>USD<input name="amount" inputmode="decimal" required pattern="[0-9]{1,12}([.][0-9]{1,2})?"></label>
+<button>Post pair</button>
+</form>
+<p id="status" role="status"></p>
+<div class="tools"><label>Report<select id="view"><option>Journal</option><option>Ledger</option><option>Trial balance</option><option>Income statement</option><option>Balance sheet</option></select></label>
+<label>Ledger account<select id="account"></select></label>
+<button id="export">Export JSON</button></div>
+<article style="overflow:auto"><table style="width:100%;text-align:left" id="table"></table></article>
+</main>
+</body>
+</html>

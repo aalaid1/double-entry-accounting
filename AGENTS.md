@@ -51,4 +51,8 @@ The final report must identify completed features, changed files, test commands,
 Make reasonable technical decisions independently within the authorized scope.
 Ask for approval only when required by the execution environment or when an action involves destructive changes, additional permissions, sensitive information, legal uncertainty, or external costs.
 
-Run from the repository root with `python -m unittest`.
+## Project maintenance
+
+Post balanced entries in Python and reconcile an integer-cent ledger with trial and financial statements.
+Preserve the working features and regression coverage. Verify changes with `python -m unittest test_books && node --check app.js && python test_ui.py`.
+Lead the README with the technical purpose. Keep course context and truthful AI acknowledgment in a secondary section. Document limits, dependencies and actual commands. Never commit course files, private records or fabricated previews. Refresh real desktop and mobile images with `python capture.py` using sample data.
