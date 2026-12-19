@@ -55,13 +55,21 @@ function draw() {
   rows.forEach((row,i) => {
     const line = table.insertRow();
     row.forEach((value,j) => { add(line,"td",value).dataset.label = columns[j]; });
-    if (!index) add(add(line,"td",""),"button","Remove").onclick = () =>
-      update(report.rows.filter((_,j) => j !== i));
+    if (!index) {
+      const remove = add(add(line,"td",""),"button","Remove");
+      remove.setAttribute("aria-label", "Remove " + row[1] + " on " + row[0]);
+      remove.onclick = () => update(report.rows.filter((_,j) => j !== i));
+    }
   });
   if (!rows.length) add(table.insertRow(),"td","No postings.");
 }
 
 async function update(rows) {
+  // Every request replaces the journal. Prevent overlapping writes from losing entries.
+  if (get("entry").inert) return;
+  get("entry").inert = true;
+  get("table").inert = true;
+  get("export").disabled = true;
   try {
     report = await request({rows});
     const t = report.totals;
@@ -75,6 +83,10 @@ async function update(rows) {
     get("status").textContent = "Balanced · Assets equal liabilities plus closing equity. Changes last until reload.";
   } catch {
     get("status").textContent = "Cannot post. Check the date, memo, distinct accounts and positive amount.";
+  } finally {
+    get("entry").inert = false;
+    get("table").inert = false;
+    get("export").disabled = false;
   }
 }
 get("entry").onsubmit = event => {

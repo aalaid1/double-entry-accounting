@@ -29,6 +29,10 @@ with sync_playwright() as runtime:
     assert "-0.10" in query("table").inner_text()
     query("#view").select_option("Trial balance")
     assert "2860.35" in query("table").inner_text()
+    query("#view").select_option("Journal")
+    page.get_by_role("button", name="Remove Proof on 2025-07-01").click()
+    page.wait_for_function("document.querySelector('strong').textContent==='184.50'")
+    assert "Proof" not in query("table").inner_text()
     assert not errors, errors
     browser.close()
     print('Browser scenario passed')
