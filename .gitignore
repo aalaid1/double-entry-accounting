@@ -1,0 +1,7 @@
+__pycache__/
+.env*
+!.env.example
+.DS_Store
+node_modules/
+benchmark
+.check/

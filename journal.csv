@@ -1,0 +1,5 @@
+date,memo,debit,dr,credit,cr
+2025-03-01,Studio funding,Cash,2000,Capital,2000
+2025-03-03,Camera on credit,Equipment,550,Payables,550
+2025-03-09,Portrait session,Cash,310.25,Service fees,310.25
+2025-03-15,Studio lease,Rent,125.75,Cash,125.75
