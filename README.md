@@ -34,7 +34,7 @@ python -m unittest test_books && node --check app.js && python test_ui.py
 
 Use fictional data only. This educational application is not certified accounting software. A balanced journal can still misclassify a transaction. One period and simple two-line entries only. Future work could add compound entries.
 
-Private portfolio. No license is granted.
+No license is granted.
 
 ## Academic context
 
