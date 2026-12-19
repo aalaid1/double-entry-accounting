@@ -54,7 +54,7 @@ function draw() {
   for (const name of columns) add(head,"th",name);
   rows.forEach((row,i) => {
     const line = table.insertRow();
-    for (const value of row) add(line,"td",value);
+    row.forEach((value,j) => { add(line,"td",value).dataset.label = columns[j]; });
     if (!index) add(add(line,"td",""),"button","Remove").onclick = () =>
       update(report.rows.filter((_,j) => j !== i));
   });

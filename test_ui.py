@@ -17,6 +17,8 @@ with sync_playwright() as runtime:
         page.set_viewport_size({"width": width, "height": 800})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     query = page.locator
+    page.set_viewport_size({"width": 360, "height": 800})
+    assert query("#table").evaluate("el => el.scrollWidth <= el.parentElement.clientWidth")
     query("[name=day]").fill("2025-07-01")
     query("[name=memo]").fill("Proof")
     query("[name=amount]").fill("0.10")

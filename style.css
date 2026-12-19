@@ -30,3 +30,14 @@ article { background:white; padding:1.3rem; border-top:3px solid; border-radius:
 button { max-width:100%; overflow-wrap:anywhere }
 input[type=file] { font-size:.84rem }
 body { overflow-wrap:anywhere }
+#table { min-width: 35rem; overflow-wrap: normal; border-collapse: collapse }
+#table td, #table th { padding: .65rem; border-bottom: 1px solid #d4ddd9 }
+#table button { white-space: nowrap; padding: .5rem }
+@media (max-width: 700px) {
+  #table:has(button) { min-width: 0 }
+  #table:has(button) tr { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1rem; border-top: 2px solid }
+  #table:has(button) tr:first-child { display: none }
+  #table:has(button) td { min-width: 0; overflow-wrap: anywhere }
+  #table:has(button) td::before { display: block; font-size: .78rem; font-weight: bold; color: #423973; content: attr(data-label) }
+  #table:has(button) td:last-child { grid-column: span 2 }
+}
